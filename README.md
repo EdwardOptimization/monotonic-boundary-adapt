@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![MuJoCo 4.0](https://img.shields.io/badge/Physics-MuJoCo%204.0-green.svg)](https://mujoco.org/)
 [![Pre-Sealed SHA-256](https://img.shields.io/badge/Blind%20Evaluation-SHA--256%20Pre--Sealed-brightgreen.svg)](results/fast_track/phase_b_v3/PRE_SEAL_MANIFEST_phase_b_v3.json)
-[![Independent Audits](https://img.shields.io/badge/Audited-6%20Rounds%20(Codex%20%2B%20Kimi)-informational.svg)](results/fast_track/reviews/REVIEW_SYNTHESIS_ROUND6.md)
+[![Independent Audits](https://img.shields.io/badge/Audited-Phase%20B%20(6R)%20%2B%20LHBMv2%20S2(7R)%2FS3(4R)%20APPROVE-brightgreen.svg)](results/fast_track/reviews/codex_posthoc_audit_stage2_round7.md)
 [![CI](https://github.com/EdwardOptimization/monotonic-boundary-adapt/actions/workflows/ci.yml/badge.svg)](https://github.com/EdwardOptimization/monotonic-boundary-adapt/actions/workflows/ci.yml)
 
 ---
@@ -14,7 +14,9 @@
 
 | Document | Contents |
 |---|---|
-| **[Technical Report](docs/TECHNICAL_REPORT.md)** | Full mathematical specification of B1 (online neural hinge-loss training & zero-backprop CLS), B2 precursor reflexes, 4-layer attribution, and sealed `blind_b3` findings |
+| **[Stage 2 Scaling Report (`LHBMCoreV2`)](results/fast_track/stage2/STAGE2_SCALING_REPORT.md)** | Domain-agnostic `LHBMCoreV2` on 7/14-DoF MuJoCo control (`Stage 2A`) and 392D real `all-MiniLM-L6-v2` tool governance (`Stage 2B`), 46/46 `-W error` tests, Codex Round-7 **`APPROVE`** |
+| **[Stage 3 Deployment Report (`Qwen3-4B` & 4-Phase MuJoCo)](results/fast_track/stage3/STAGE3_DEPLOYMENT_REPORT.md)** | Same unmodified `LHBMCoreV2` (`f23a6a75...`) on real local `Qwen3-4B` NL-to-halfspace compilation (`Stage 3A`) and 4-phase 28-DoF closed-loop MuJoCo temporal credit (`Stage 3B`), Codex Round-4 **`APPROVE`** |
+| **[Technical Report (Phase B)](docs/TECHNICAL_REPORT.md)** | Full mathematical specification of B1 (online neural hinge-loss training & zero-backprop CLS), B2 precursor reflexes, 4-layer attribution, and sealed `blind_b3` findings |
 | **[Benchmark & Physics Spec](docs/BENCHMARK_SPEC.md)** | MuJoCo 4.0 kinematics/actuators, 18D permuted obs & 6D telemetry schemas, peak-52°C thermal latch invariant, metrics, and pre-seal protocol |
 | **[Custom Agent Guide](docs/CUSTOM_AGENT_GUIDE.md)** | Copy-paste `BaseB1Engine` template, running fair `dev` benchmarks, pre-sealing new blind splits, and bit-exact determinism checklist |
 | **[Audit History (Rounds 1–6)](docs/AUDIT_AND_EVOLUTION.md)** | Complete ledger of bugs/confounds caught across 6 independent Codex + Kimi audit rounds and how each was resolved |
@@ -125,19 +127,34 @@ To keep scientific claims strictly aligned with what the evidence proves (verifi
 
 ---
 
+## v0.2 Extension: Domain-Agnostic `LHBMCoreV2` Across 4 Modalities (Stages 2A, 2B, 3A, 3B)
+
+Beyond the sealed 3-DoF Phase-B benchmark above, v0.2 extracts a **zero-domain-import, fail-closed convex boundary primitive** — [`fast_track/lhbm_v2/lhbm_core_v2.py`](fast_track/lhbm_v2/lhbm_core_v2.py) (`sha256: f23a6a7528d133c174a59c021d8caf7b6944e9b6c3733b9d1ffc9f1808d4873f`) — featuring exact arbitrary-precision `fractions.Fraction` verification fallbacks, overflow/subnormal-safe distance retrieval, Dykstra + LP/QP convex projection, and `regime_id`-scoped guard isolation. **The exact same unmodified file** passes **46/46 adversarial tests with `-W error`** and scales across four distinct modalities (both independently **`APPROVE`d** by read-only Codex audits):
+
+| Benchmark | Domain & Modality | `LHBMCoreV2` Headline Result | Strongest Baseline Comparison | Audit Sign-Off |
+|---|---|---|---|---|
+| **[Stage 2A](results/fast_track/stage2/STAGE2_SCALING_REPORT.md)** | 7-DoF & 14-DoF Bimanual MuJoCo 4.0 (100 skills × 3 seeds) | `100.0%` Tgt@1/3, `0.0%` Sev@3, `100.0%` FF/Rem/TolEq, **`100.0%`** Mixed-Oblique (`35°,55°,70°`), `0.59–0.62 ms` p95 | `MSE_LoRA_DisjReplay`: `56.2%` FF-Ret; Mixed-Oblique: `kNN/CoordAccum/LoRA` `0.0%`, `SumResidual_2x` `70.0%` | [Codex R7 `APPROVE`](results/fast_track/reviews/codex_posthoc_audit_stage2_round7.md) |
+| **[Stage 2B](results/fast_track/stage2/STAGE2_SCALING_REPORT.md)** | 392D Real `all-MiniLM-L6-v2` + 8D State Tool Governance (120 workflows × 3 seeds) | `100.0%` Tgt@1/3, **`70.0%`** Paraphrase Transfer, `100.0%` FF-Ret, `99.4%` RemEq, **`100.0%`** Mixed-Oblique, `0.60 ms` p95 | `MSE_LoRA_Replay` / `EWC_Replay` (oracle buffer): `25.0% / 31.7%` ParaTr; `DisjReplay`: `0.0%` FF/Rem; Mixed-Oblique `SumResidual_2x`: `66.7%` | [Codex R7 `APPROVE`](results/fast_track/reviews/codex_posthoc_audit_stage2_round7.md) |
+| **[Stage 3A](results/fast_track/stage3/STAGE3_DEPLOYMENT_REPORT.md)** | Real Offline `Qwen3-4B` (BF16) Free-Form English Rules -> Halfspace Compiler (60 workflows) | `15/15` parsed (`18/18` exact ref halfspaces), **`100.0%`** TgtAll & Coupled Budgets, **`83.3%`** ParaTr, `100.0%` FF/RemEq, **`0.25 ms`** p95 overhead | `FullPromptICL`: `25.0%` FF-Ret, `33.3%` RemRet, `+255.08 ms`; `MiniLM_RAGPrompt`: `66.7%` Coupled & ParaTr, `+18.22 ms` | [Codex R4 `APPROVE`](results/fast_track/reviews/codex_posthoc_audit_stage3_round4.md) |
+| **[Stage 3B](results/fast_track/stage3/STAGE3_DEPLOYMENT_REPORT.md)** | 4-Phase 28-DoF Closed-Loop MuJoCo 4.0 Temporal Credit (80 skills × 3 seeds, zero phase leak in telemetry/context) | `CausalMonitor_LHBM` (`regime_id=phase`): `100.0%` Tgt, `100.0%` SameStEq & PreOrig, `0.000` NCDrift, `97.9%` Transf; phase-blind `CausalZScore_LHBM`: `60.4%` loc & Tgt | `SharedRegime_Monitor` (`regime_id=0` ablation): `64.6%` SameStEq, `51.4%` PreOrig (`0.105` NCDrift); `TerminalBlame`: `25.0%` Tgt | [Codex R4 `APPROVE`](results/fast_track/reviews/codex_posthoc_audit_stage3_round4.md) |
+
+---
+
 ## Quickstart & One-Command Verification
 
 ```bash
 pip install -r requirements.txt
 
-# 1. Verify BOTH pre-seal manifests (5/5 SHA-256), live MuJoCo physics & thermal-latch
-#    self-tests, 175/175 bootstrap CIs (max error 0.0), and bit-exact seed-55000 replay:
+# 1. Verify BOTH Phase-B pre-seal manifests (5/5 SHA-256), live MuJoCo physics & thermal-latch
+#    self-tests, 175/175 bootstrap CIs, bit-exact seed-55000 replay, AND 4-stage LHBMCoreV2 SHA-256 parity:
 PYTHONDONTWRITEBYTECODE=1 python3 -O scripts/verify_release.py
 
-# 2. Run pytest suite:
+# 2. Run Phase-B pytest suite + LHBMCoreV2 46-test adversarial suite (-W error):
 PYTHONDONTWRITEBYTECODE=1 pytest
+PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+  pytest -W error fast_track/lhbm_v2/test_lhbm_v2.py
 
-# 3. Regenerate all 4 figures directly from sealed blind_b3 JSON:
+# 3. Regenerate all 4 Phase-B figures directly from sealed blind_b3 JSON:
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/generate_figures.py
 ```
 
@@ -163,13 +180,19 @@ monotonic-boundary-adapt/
 │   ├── CUSTOM_AGENT_GUIDE.md     # How to plug in custom learners & run pre-sealed blind splits
 │   └── AUDIT_AND_EVOLUTION.md    # Complete 6-round adversarial audit history & defect ledger
 ├── fast_track/
+│   ├── lhbm_v2/                  # Unmodified cross-domain LHBMCoreV2, baselines, & 46-test adversarial suite
+│   ├── stage2a_highd_control/    # 7-DoF & 14-DoF MuJoCo 4.0 high-D continuous control benchmark
+│   ├── stage2b_tool_agent/       # 392D real all-MiniLM-L6-v2 + 8D state tool-parameter sandbox
+│   ├── stage3_general_deployment/# Stage 3A (real offline Qwen3-4B NL compiler) & Stage 3B (4-phase 28-DoF MuJoCo)
 │   ├── mujoco_clean_v3/          # Unmodified v3 continuous MuJoCo world & scalar baselines
 │   ├── phase_b_boundary/         # Unmodified B2 precursor-reflex world (peak-52C latch) & blind_b2 files
 │   └── phase_b_v3/               # Sealed blind_b3 learners (4-layer attribution + B1 v2) & runner
 ├── results/fast_track/
+│   ├── stage2/                   # Stage 2A & 2B JSON archives and Round-7 audited scaling report
+│   ├── stage3/                   # Stage 3A & 3B JSON archives and Round-4 audited deployment report
 │   ├── phase_b_v3/               # Pre-seal manifest, blind_b3 JSON, dev & blind_b3 reports
 │   ├── phase_b_final/            # Prior blind_b2 pre-seal manifest, JSON & report (still 5/5 intact)
-│   └── reviews/                  # Unedited independent Round-5 & Round-6 Codex + Kimi audit reports
+│   └── reviews/                  # Independent Codex + Kimi audits (Phase B R5–R6, Stage 2 R1–R7, Stage 3 R1–R4)
 ├── figures/                      # Publication PNG figures generated programmatically from blind_b3 JSON
 ├── scripts/
 │   ├── verify_release.py         # One-command seal, physics, CI, and seed-55000 replay verifier
@@ -179,8 +202,10 @@ monotonic-boundary-adapt/
 ```
 
 Independent read-only audit reports archived verbatim:
-- **Round 5 (`blind_b2`)**: [Codex](results/fast_track/reviews/codex_review_round5.md) · [Kimi](results/fast_track/reviews/kimi_review_round5.md) · [Synthesis](results/fast_track/reviews/REVIEW_SYNTHESIS_ROUND5.md)
-- **Round 6 (`blind_b3`)**: [Codex](results/fast_track/reviews/codex_review_round6.md) · [Kimi](results/fast_track/reviews/kimi_review_round6.md) · [Synthesis](results/fast_track/reviews/REVIEW_SYNTHESIS_ROUND6.md)
+- **Phase B Round 5 (`blind_b2`)**: [Codex](results/fast_track/reviews/codex_review_round5.md) · [Kimi](results/fast_track/reviews/kimi_review_round5.md) · [Synthesis](results/fast_track/reviews/REVIEW_SYNTHESIS_ROUND5.md)
+- **Phase B Round 6 (`blind_b3`)**: [Codex](results/fast_track/reviews/codex_review_round6.md) · [Kimi](results/fast_track/reviews/kimi_review_round6.md) · [Synthesis](results/fast_track/reviews/REVIEW_SYNTHESIS_ROUND6.md)
+- **LHBMCoreV2 & Stage 2A/2B (Rounds 1–7)**: [Pre-Stage-2 Red-Team Synthesis](results/fast_track/reviews/REDTEAM_SYNTHESIS_LHBM_S1_S2.md) · [Codex Round-7 Final `APPROVE`](results/fast_track/reviews/codex_posthoc_audit_stage2_round7.md)
+- **Stage 3A (`Qwen3-4B`) & Stage 3B (4-Phase MuJoCo, Rounds 1–4)**: [Codex Round-4 Final `APPROVE`](results/fast_track/reviews/codex_posthoc_audit_stage3_round4.md)
 
 ---
 

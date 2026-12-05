@@ -22,7 +22,14 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: "1"
         run: python3 -O scripts/verify_release.py
-      - name: Run pytest suite
+      - name: Run pytest suite (Phase B sealed benchmark)
         env:
           PYTHONDONTWRITEBYTECODE: "1"
         run: pytest
+      - name: Run LHBMCoreV2 adversarial test suite (-W error, offline-safe)
+        env:
+          PYTHONPATH: "."
+          PYTHONDONTWRITEBYTECODE: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: pytest -W error -k "not test_real_minilm_384d_cosine_state_gating" fast_track/lhbm_v2/test_lhbm_v2.py

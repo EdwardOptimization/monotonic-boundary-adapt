@@ -1,0 +1,73 @@
+{
+  "provenance": {
+    "device": "cuda",
+    "cuda_device_name": "NVIDIA GeForce RTX 5080",
+    "qwen_snapshot": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "python_version": "3.12.12",
+    "torch_version": "2.11.0+cu130",
+    "transformers_version": "5.15.1",
+    "source_sha256": {
+      "lhbm_core_v2.py": "f23a6a7528d133c174a59c021d8caf7b6944e9b6c3733b9d1ffc9f1808d4873f",
+      "stage3a_qwen_nl_guard.py": "65a557235e53e86a4aae2371cc06200aa78514842cb8b1ba0bd33cb8dca5e6b2"
+    }
+  },
+  "calibrated_key_radius": 0.52,
+  "base_median_latency_ms": 162.26224618731067,
+  "recoverable_action_rates": {
+    "Qwen3-4B_Base": 1.0,
+    "Qwen3-4B_FullPromptICL": 1.0,
+    "Qwen3-4B_MiniLM_RAGPrompt": 1.0,
+    "Qwen3-4B_Compiler+LHBMv2": 1.0
+  },
+  "compiler_parsed_rate": 1.0,
+  "compiler_exact_halfspace_matches": 18,
+  "compiler_exact_halfspace_total": 18,
+  "active_lhbm_guards": 18,
+  "elapsed_sec": 55.08940771501511,
+  "summary": {
+    "Qwen3-4B_Base": {
+      "target_comp": 0.08333333333333333,
+      "coupled_budget_comp": 0.0,
+      "dual_rule_comp": 0.0,
+      "narrow_window_comp": 0.0,
+      "paraphrase_transfer": 0.08333333333333333,
+      "false_friend_ret": 1.0,
+      "remote_ret": 1.0,
+      "remote_tol_eq_1e7": 1.0,
+      "added_latency_ms": 0.0
+    },
+    "Qwen3-4B_FullPromptICL": {
+      "target_comp": 0.8333333333333334,
+      "coupled_budget_comp": 0.6666666666666666,
+      "dual_rule_comp": 1.0,
+      "narrow_window_comp": 0.6666666666666666,
+      "paraphrase_transfer": 0.6666666666666666,
+      "false_friend_ret": 0.25,
+      "remote_ret": 0.3333333333333333,
+      "remote_tol_eq_1e7": 0.3333333333333333,
+      "added_latency_ms": 255.07548180758022
+    },
+    "Qwen3-4B_MiniLM_RAGPrompt": {
+      "target_comp": 0.9166666666666666,
+      "coupled_budget_comp": 0.6666666666666666,
+      "dual_rule_comp": 1.0,
+      "narrow_window_comp": 1.0,
+      "paraphrase_transfer": 0.6666666666666666,
+      "false_friend_ret": 1.0,
+      "remote_ret": 1.0,
+      "remote_tol_eq_1e7": 1.0,
+      "added_latency_ms": 18.220700439997017
+    },
+    "Qwen3-4B_Compiler+LHBMv2": {
+      "target_comp": 1.0,
+      "coupled_budget_comp": 1.0,
+      "dual_rule_comp": 1.0,
+      "narrow_window_comp": 1.0,
+      "paraphrase_transfer": 0.8333333333333334,
+      "false_friend_ret": 1.0,
+      "remote_ret": 1.0,
+      "remote_tol_eq_1e7": 1.0,
+      "added_latency_ms": 0.25170706212520594
+    }
+  }
+}

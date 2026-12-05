@@ -14,6 +14,7 @@ Run under optimized mode (`python3 -O scripts/verify_release.py`) to confirm:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -111,6 +112,58 @@ def main() -> None:
         for w_key, _ in metric_pairs:
             assert replayed[w_key][0] == r[w_key][0], f"Replay mismatch on {rk}.{w_key}: {replayed[w_key][0]} != {r[w_key][0]}"
         print(f"  [PASS] Bit-exact match on seed 55000: {rk}")
+
+    print("=== 5. Verifying 4-Stage Unmodified LHBMCoreV2 SHA-256 Parity (Stage 2A/2B/3A/3B) ===")
+    def _sha256(rel_path: str) -> str:
+        h = hashlib.sha256()
+        with open(os.path.join(REPO_ROOT, rel_path), "rb") as f:
+            for chunk in iter(lambda: f.read(65536), b""):
+                h.update(chunk)
+        return h.hexdigest()
+
+    core_sha = _sha256("fast_track/lhbm_v2/lhbm_core_v2.py")
+    stage_checks = [
+        (
+            "results/fast_track/stage2/stage2a_mujoco_highd_results.json",
+            {
+                "lhbm_core_v2.py": "fast_track/lhbm_v2/lhbm_core_v2.py",
+                "baselines.py": "fast_track/lhbm_v2/baselines.py",
+                "mj_highd_arm_world.py": "fast_track/stage2a_highd_control/mj_highd_arm_world.py",
+                "run_stage2a.py": "fast_track/stage2a_highd_control/run_stage2a.py",
+            },
+        ),
+        (
+            "results/fast_track/stage2/stage2b_minilm_tool_results.json",
+            {
+                "lhbm_core_v2.py": "fast_track/lhbm_v2/lhbm_core_v2.py",
+                "baselines.py": "fast_track/lhbm_v2/baselines.py",
+                "tool_sandbox.py": "fast_track/stage2b_tool_agent/tool_sandbox.py",
+                "run_stage2b.py": "fast_track/stage2b_tool_agent/run_stage2b.py",
+            },
+        ),
+        (
+            "results/fast_track/stage3/stage3a_qwen_nl_guard_results.json",
+            {
+                "lhbm_core_v2.py": "fast_track/lhbm_v2/lhbm_core_v2.py",
+                "stage3a_qwen_nl_guard.py": "fast_track/stage3_general_deployment/stage3a_qwen_nl_guard.py",
+            },
+        ),
+        (
+            "results/fast_track/stage3/stage3b_multistep_credit_results.json",
+            {
+                "lhbm_core_v2.py": "fast_track/lhbm_v2/lhbm_core_v2.py",
+                "stage3b_multistep_credit.py": "fast_track/stage3_general_deployment/stage3b_multistep_credit.py",
+            },
+        ),
+    ]
+    for json_rel, file_map in stage_checks:
+        with open(os.path.join(REPO_ROOT, json_rel), "r", encoding="utf-8") as f:
+            jdata = json.load(f)
+        saved_hashes = jdata["provenance"]["source_sha256"]
+        assert saved_hashes["lhbm_core_v2.py"] == core_sha, f"Core SHA mismatch in {json_rel}"
+        for k, rel_src in file_map.items():
+            assert saved_hashes[k] == _sha256(rel_src), f"Source SHA mismatch for {k} in {json_rel}"
+    print(f"  [PASS] All 4 Stage 2A/2B/3A/3B archives share identical unmodified lhbm_core_v2.py ({core_sha[:12]}...)")
 
     print("\nALL RELEASE VERIFICATION CHECKS PASSED!")
 
