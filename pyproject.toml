@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "monotonic-boundary-adapt"
+version = "0.1.0"
+description = "Online monotonic half-space boundary learning (zero-backprop CLS & neural hinge-loss ensembles), closed-loop precursor reflexes, and an audit-hardened MuJoCo 4.0 safe-adaptation benchmark"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "mujoco>=4.0.0",
+    "numpy>=2.0.0",
+    "torch>=2.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "matplotlib>=3.8.0",
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

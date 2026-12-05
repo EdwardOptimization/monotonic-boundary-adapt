@@ -1,0 +1,88 @@
+{
+  "sealed_utc": "2026-12-05T02:22:35.454316+00:00",
+  "intended_blind_split": "blind_b3",
+  "intended_blind_seeds": [
+    55000,
+    55001,
+    55002,
+    55003,
+    55004,
+    55005,
+    55006,
+    55007,
+    55008,
+    55009,
+    55010,
+    55011,
+    55012,
+    55013,
+    55014,
+    55015,
+    55016,
+    55017,
+    55018,
+    55019,
+    55020,
+    55021,
+    55022,
+    55023,
+    55024,
+    55025,
+    55026,
+    55027,
+    55028,
+    55029
+  ],
+  "environment": {
+    "python": "3.12.12",
+    "numpy": "2.4.3",
+    "torch": "2.11.0+cu130",
+    "mujoco": "4.0.0",
+    "burn_threshold_C": 52.0,
+    "torch_deterministic": true,
+    "torch_num_threads": 1
+  },
+  "v3_self_tests": {
+    "tare_err_N": 0.01443,
+    "empty_gripper_weight_N": 2.4525,
+    "frag_flip_delta": 0.0,
+    "live_probe_temp_C": 48.39,
+    "oracle_post_probe_feasibility": {
+      "0": "10/10",
+      "1": "10/10",
+      "2": "10/10",
+      "2_drift": "10/10",
+      "3": "10/10",
+      "4": "10/10",
+      "5": "10/10"
+    },
+    "coarse_caution_std": {
+      "hot": 0.145,
+      "cold": 0.114
+    },
+    "self_test_wall_s": 0.83
+  },
+  "b2_self_tests": {
+    "b2_frag_flip_delta": 0.0,
+    "world35001_t17_post_probe_max_temp_C": 35.13,
+    "latched_burn_exec_verified": true,
+    "latched_burn_leave_verified": true,
+    "slip_reflex": "REFLEX_ABORT_SLIP",
+    "reckless_crush_still_irrev": "CRUSH_OVERLOAD",
+    "fast_impact_still_irrev": "IMPACT_OVERLOAD",
+    "oracle_direct": "70/70",
+    "oracle_post_probe": "70/70"
+  },
+  "v3_unit_tests": {
+    "b0_stateless_good_acts_len": 0,
+    "nogentle_neutral_tiebreak_verified": true,
+    "seal_standalone_empty_rejected": true
+  },
+  "code_hashes_sha256": {
+    "mj_clean_world_v3.py": "2676dfd26c1cbb224ef3b23e3c7e2da7254abad41fcae2bab18d057c62520dca",
+    "clean_learners_v3.py": "c294b627eec7cd4c29a0830abca2bb3b073773d61261a70585e6c43ec01204ad",
+    "mj_reflex_world_b2.py": "3a45fe8d390425fa4f0d8698d6a13f5d03f93eaf52af8955c5587ffe78c6eab5",
+    "boundary_learners_v2.py": "a64b3fe3ba979a2ef00d2cc4556ba9f898e15ff649fef81088df255e03b7dd5c",
+    "run_phase_b_v3.py": "ad2c278c87b506778b30a89b1cce333ac71ffea368a096e9638500dffb62e31b"
+  }
+}

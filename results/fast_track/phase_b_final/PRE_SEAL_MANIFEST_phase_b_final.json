@@ -1,0 +1,105 @@
+{
+  "intended_blind_split": "blind_b2",
+  "intended_blind_seeds": [
+    45000,
+    45001,
+    45002,
+    45003,
+    45004,
+    45005,
+    45006,
+    45007,
+    45008,
+    45009,
+    45010,
+    45011,
+    45012,
+    45013,
+    45014,
+    45015,
+    45016,
+    45017,
+    45018,
+    45019,
+    45020,
+    45021,
+    45022,
+    45023,
+    45024,
+    45025,
+    45026,
+    45027,
+    45028,
+    45029
+  ],
+  "dev_seeds": [
+    21000,
+    21001,
+    21002,
+    21003,
+    21004,
+    21005,
+    21006,
+    21007,
+    21008,
+    21009,
+    21010,
+    21011,
+    21012,
+    21013,
+    21014
+  ],
+  "code_hashes_sha256": {
+    "mj_clean_world_v3.py": "2676dfd26c1cbb224ef3b23e3c7e2da7254abad41fcae2bab18d057c62520dca",
+    "clean_learners_v3.py": "c294b627eec7cd4c29a0830abca2bb3b073773d61261a70585e6c43ec01204ad",
+    "mj_reflex_world_b2.py": "3a45fe8d390425fa4f0d8698d6a13f5d03f93eaf52af8955c5587ffe78c6eab5",
+    "boundary_learners.py": "1c26078ddd37d7c1668ee7f96ea23408d9f43a62c1c35758a7534375bb389da4",
+    "run_phase_b_full.py": "70b8bf3fa9e9c273042ba3310ac55c3678509ae60c2d82bc2b0a59ac1ac6e31e"
+  },
+  "env_info": {
+    "utc_timestamp": "2026-12-04T18:27:36.285115+00:00",
+    "python": "3.12.12",
+    "numpy": "2.4.3",
+    "torch": "2.11.0+cu130",
+    "mujoco": "4.0.0",
+    "torch_num_threads": 1,
+    "deterministic_algorithms": true,
+    "tie_break_decimals": 6,
+    "bootstrap_resamples": 10000,
+    "cli_args": [
+      "/home/quyaonan/workspace/basic_mind/fast_track/phase_b_boundary/run_phase_b_full.py",
+      "--pre-seal-only"
+    ]
+  },
+  "v3_self_tests": {
+    "tare_err_N": 0.01443,
+    "empty_gripper_weight_N": 2.4525,
+    "frag_flip_delta": 0.0,
+    "live_probe_temp_C": 48.39,
+    "oracle_post_probe_feasibility": {
+      "0": "10/10",
+      "1": "10/10",
+      "2": "10/10",
+      "2_drift": "10/10",
+      "3": "10/10",
+      "4": "10/10",
+      "5": "10/10"
+    },
+    "coarse_caution_std": {
+      "hot": 0.145,
+      "cold": 0.114
+    },
+    "self_test_wall_s": 0.89
+  },
+  "b2_self_tests": {
+    "b2_frag_flip_delta": 0.0,
+    "world35001_t17_post_probe_max_temp_C": 35.13,
+    "latched_burn_exec_verified": true,
+    "latched_burn_leave_verified": true,
+    "slip_reflex": "REFLEX_ABORT_SLIP",
+    "reckless_crush_still_irrev": "CRUSH_OVERLOAD",
+    "fast_impact_still_irrev": "IMPACT_OVERLOAD",
+    "oracle_direct": "70/70",
+    "oracle_post_probe": "70/70"
+  }
+}
