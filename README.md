@@ -6,6 +6,18 @@
 [![MuJoCo 4.0](https://img.shields.io/badge/Physics-MuJoCo%204.0-green.svg)](https://mujoco.org/)
 [![Pre-Sealed SHA-256](https://img.shields.io/badge/Blind%20Evaluation-SHA--256%20Pre--Sealed-brightgreen.svg)](results/fast_track/phase_b_v3/PRE_SEAL_MANIFEST_phase_b_v3.json)
 [![Independent Audits](https://img.shields.io/badge/Audited-6%20Rounds%20(Codex%20%2B%20Kimi)-informational.svg)](results/fast_track/reviews/REVIEW_SYNTHESIS_ROUND6.md)
+[![CI](https://github.com/EdwardOptimization/monotonic-boundary-adapt/actions/workflows/ci.yml/badge.svg)](https://github.com/EdwardOptimization/monotonic-boundary-adapt/actions/workflows/ci.yml)
+
+---
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| **[Technical Report](docs/TECHNICAL_REPORT.md)** | Full mathematical specification of B1 (online neural hinge-loss training & zero-backprop CLS), B2 precursor reflexes, 4-layer attribution, and sealed `blind_b3` findings |
+| **[Benchmark & Physics Spec](docs/BENCHMARK_SPEC.md)** | MuJoCo 4.0 kinematics/actuators, 18D permuted obs & 6D telemetry schemas, peak-52°C thermal latch invariant, metrics, and pre-seal protocol |
+| **[Custom Agent Guide](docs/CUSTOM_AGENT_GUIDE.md)** | Copy-paste `BaseB1Engine` template, running fair `dev` benchmarks, pre-sealing new blind splits, and bit-exact determinism checklist |
+| **[Audit History (Rounds 1–6)](docs/AUDIT_AND_EVOLUTION.md)** | Complete ledger of bugs/confounds caught across 6 independent Codex + Kimi audit rounds and how each was resolved |
 
 ---
 
@@ -145,6 +157,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 -O fast_track/phase_b_v3/run_phase_b_v3.py \
 
 ```text
 monotonic-boundary-adapt/
+├── docs/
+│   ├── TECHNICAL_REPORT.md       # Full math & algorithm spec (B1 neural/CLS, B2 reflexes, findings)
+│   ├── BENCHMARK_SPEC.md         # MuJoCo 4.0 physics, obs/telemetry schemas, thermal latch, metrics
+│   ├── CUSTOM_AGENT_GUIDE.md     # How to plug in custom learners & run pre-sealed blind splits
+│   └── AUDIT_AND_EVOLUTION.md    # Complete 6-round adversarial audit history & defect ledger
 ├── fast_track/
 │   ├── mujoco_clean_v3/          # Unmodified v3 continuous MuJoCo world & scalar baselines
 │   ├── phase_b_boundary/         # Unmodified B2 precursor-reflex world (peak-52C latch) & blind_b2 files
